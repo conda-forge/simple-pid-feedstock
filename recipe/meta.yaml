@@ -28,7 +28,7 @@ test:
   requires:
     - python {{ python_min }}
   commands:
-    - python -c "from importlib.resources import files; assert files('simple_pid').joinpath('PID.pyi').is_file()"
+    - python -c "from importlib.resources import files; assert files('simple_pid').joinpath('pid.pyi').is_file()"
     - python -c "from importlib.resources import files; assert files('simple_pid').joinpath('py.typed').is_file()"
 
 about:
