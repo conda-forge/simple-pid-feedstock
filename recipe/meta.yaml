@@ -25,11 +25,10 @@ test:
   imports:
     - simple_pid
   requires:
-    - setuptools
     - python {{ python_min }}
   commands:
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('simple_pid', 'PID.pyi'))"
-    - python -c "import os, pkg_resources; assert os.path.isfile(pkg_resources.resource_filename('simple_pid', 'py.typed'))"
+    - python -c "from importlib.resources import files; assert files('simple_pid').joinpath('PID.pyi').is_file()"
+    - python -c "from importlib.resources import files; assert files('simple_pid').joinpath('py.typed').is_file()"
 
 about:
   home: https://github.com/m-lundberg/simple-pid
